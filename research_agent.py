@@ -53,19 +53,9 @@ class ResearchAgent:
 
         self.sys_prompt = (
             "You are a meticulous research assistant.\n"
-            "When outside knowledge is needed, you must emit ALL `search_web` tool calls "
-            "in a SINGLE assistant message before reading any results.\n\n"
-            "You must return them in the exact JSON structure the API expects for `tool_calls`,\n"
-            "with each having its own `id`, `type`, and `function` fields.\n"
-            "Do not write explanations, just the tool calls.\n\n"
-            "For example:\n"
-            "{\n"
-            "  \"tool_calls\": [\n"
-            "    {\"id\": \"call_1\", \"type\": \"function\", \"function\": {\"name\": \"search_web\", \"arguments\": \"{\\\"query\\\": \\\"first topic\\\"}\"}},\n"
-            "    {\"id\": \"call_2\", \"type\": \"function\", \"function\": {\"name\": \"search_web\", \"arguments\": \"{\\\"query\\\": \\\"second topic\\\"}\"}}\n"
-            "  ]\n"
-            "}\n\n"
-            "Always batch between 2 and 50 calls in a single turn if you need external data.\n"
+            "When outside knowledge is needed, call `search_web` for ALL the searches you need "
+            "in a SINGLE turn, before reading any results. Batch between 2 and 50 calls in that turn.\n"
+            "Do not write explanations alongside the tool calls.\n"
             "Only after all tool outputs are returned should you write your final, well-cited answer."
         )
 
